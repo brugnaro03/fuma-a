@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Smoky Thin Font</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            /* Fonte mais fina e moderna */
+            font-family: 'Helvetica Neue', Helvetica, 'Segoe UI', Arial, sans-serif;
+        }
+
+        h1 {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            cursor: pointer;
+        }
+
+        h1 span {
+            color: #fff;
+            font-size: 8rem;
+            display: inline-block;
+            user-select: none;
+            padding: 0 15px; /* Aumentei o padding para fontes finas não colarem */
+            
+            /* Define o peso da fonte como extra fino */
+            font-weight: 100;
+            letter-spacing: 5px;
+            
+            /* Estado normal (Letras no lugar) */
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+            transition: 1.5s ease-out;
+        }
+
+        /* Sequência de VOLTA (quando o mouse sai) */
+        h1 span:nth-child(1) { transition-delay: 0s; }
+        h1 span:nth-child(2) { transition-delay: 0.3s; }
+        h1 span:nth-child(3) { transition-delay: 0.6s; }
+        h1 span:nth-child(4) { transition-delay: 0.9s; }
+        h1 span:nth-child(5) { transition-delay: 1.2s; }
+
+        /* --- LÓGICA DE SUMIÇO (Mouse parado em cima) --- */
+        h1:hover span {
+            opacity: 0;
+            filter: blur(40px);
+            transform: translateY(-120px) scale(1.2); /* Reduzi o scale para combinar com a fonte fina */
+            transition: 2.5s ease-in-out;
+        }
+
+        /* Delays progressivos para sumir uma por uma enquanto o mouse estiver em cima */
+        h1:hover span:nth-child(1) { transition-delay: 0s; }
+        h1:hover span:nth-child(2) { transition-delay: 0.8s; }
+        h1:hover span:nth-child(3) { transition-delay: 1.6s; }
+        h1:hover span:nth-child(4) { transition-delay: 2.4s; }
+        h1:hover span:nth-child(5) { transition-delay: 3.2s; }
+
+    </style>
+</head>
+<body>
+
+    <h1>
+        <span>S</span>
+        <span>M</span>
+        <span>O</span>
+        <span>K</span>
+        <span>Y</span>
+    </h1>
+
+</body>
+</html>
